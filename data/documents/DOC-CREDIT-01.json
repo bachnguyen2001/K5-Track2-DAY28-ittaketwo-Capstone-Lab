@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-01",
+  "title": "Điều kiện nâng hạn mức tín dụng",
+  "category": "credit",
+  "min_role": "viewer",
+  "content": "MẪU — nhóm tự soạn lại. Khách hàng được xem xét nâng hạn mức khi có tối thiểu N đơn đã thanh toán trong N ngày gần nhất. Mức nâng tối đa mỗi lần là X% hạn mức hiện tại và không vượt trần theo phân khúc."
+}

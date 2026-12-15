@@ -1,0 +1,32 @@
+# Data contract kiểu ODCS trên Silver. Mỗi check: SQL trả SỐ DÒNG VI PHẠM (0 = đạt).
+# View DuckDB: accounts, orders, credit_requests, documents (pipeline đăng ký từ Delta Silver).
+apiVersion: v3.0.0
+kind: DataContract
+id: vin-day28-silver
+version: 0.1.0
+checks:
+  - { id: accounts_not_empty,      dataset: accounts,        sql: "SELECT CASE WHEN count(*) = 0 THEN 1 ELSE 0 END FROM accounts" }
+  - { id: accounts_id_unique,      dataset: accounts,        sql: "SELECT count(*) - count(DISTINCT id) FROM accounts" }
+  - { id: accounts_id_format,      dataset: accounts,        sql: "SELECT count(*) FROM accounts WHERE NOT regexp_matches(id, '^C-[0-9]+$')" }
+  - { id: accounts_name_not_blank, dataset: accounts,        sql: "SELECT count(*) FROM accounts WHERE display_name IS NULL OR trim(display_name) = ''" }
+  - { id: accounts_region_not_blank, dataset: accounts,      sql: "SELECT count(*) FROM accounts WHERE region IS NULL OR trim(region) = ''" }
+  - { id: accounts_segment_domain, dataset: accounts,        sql: "SELECT count(*) FROM accounts WHERE segment NOT IN ('sme','mid','enterprise')" }
+  - { id: accounts_status_domain,  dataset: accounts,        sql: "SELECT count(*) FROM accounts WHERE status NOT IN ('active','paused','pending')" }
+  - { id: accounts_credit_non_negative, dataset: accounts,   sql: "SELECT count(*) FROM accounts WHERE credit_vnd < 0" }
+  - id: accounts_credit_segment_cap
+    dataset: accounts
+    description: Trần hạn mức theo phân khúc (sme 400tr, mid 2 tỷ, enterprise 10 tỷ)
+    sql: >-
+      SELECT count(*) FROM accounts WHERE
+        (segment = 'sme' AND credit_vnd > 400000000) OR
+        (segment = 'mid' AND credit_vnd > 2000000000) OR
+        (segment = 'enterprise' AND credit_vnd > 10000000000)
+  - { id: orders_not_empty,        dataset: orders,          sql: "SELECT CASE WHEN count(*) = 0 THEN 1 ELSE 0 END FROM orders" }
+  - { id: orders_id_unique,        dataset: orders,          sql: "SELECT count(*) - count(DISTINCT id) FROM orders" }
+  - { id: orders_amount_non_negative, dataset: orders,       sql: "SELECT count(*) FROM orders WHERE amount_vnd < 0" }
+  - { id: orders_status_domain,    dataset: orders,          sql: "SELECT count(*) FROM orders WHERE status NOT IN ('draft','confirmed','paid')" }
+  - { id: orders_fk_account,       dataset: orders,          sql: "SELECT count(*) FROM orders o LEFT JOIN accounts a ON a.id = o.account_id WHERE a.id IS NULL" }
+  - { id: requests_id_unique,      dataset: credit_requests, sql: "SELECT count(*) - count(DISTINCT id) FROM credit_requests" }
+  - { id: requests_amount_positive, dataset: credit_requests, sql: "SELECT count(*) FROM credit_requests WHERE requested_vnd <= 0" }
+  - { id: requests_status_domain,  dataset: credit_requests, sql: "SELECT count(*) FROM credit_requests WHERE status NOT IN ('submitted','approved','rejected')" }
+  - { id: requests_fk_account,     dataset: credit_requests, sql: "SELECT count(*) FROM credit_requests r LEFT JOIN accounts a ON a.id = r.account_id WHERE a.id IS NULL" }

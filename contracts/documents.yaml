@@ -1,0 +1,11 @@
+apiVersion: v3.0.0
+kind: DataContract
+id: vin-day28-documents
+version: 0.1.0
+checks:
+  - { id: docs_not_empty,      dataset: documents, sql: "SELECT CASE WHEN count(*) = 0 THEN 1 ELSE 0 END FROM documents" }
+  - { id: docs_id_format,      dataset: documents, sql: "SELECT count(*) FROM documents WHERE NOT regexp_matches(id, '^DOC-[A-Z]+-[0-9]{2}$')" }
+  - { id: docs_id_unique,      dataset: documents, sql: "SELECT count(*) - count(DISTINCT id) FROM documents" }
+  - { id: docs_title_content,  dataset: documents, sql: "SELECT count(*) FROM documents WHERE trim(coalesce(title,'')) = '' OR trim(coalesce(content,'')) = ''" }
+  - { id: docs_min_role,       dataset: documents, sql: "SELECT count(*) FROM documents WHERE min_role NOT IN ('viewer','analyst','admin')" }
+  - { id: docs_category,       dataset: documents, sql: "SELECT count(*) FROM documents WHERE category NOT IN ('credit','order','data','ops','privacy','agent','vendor')" }

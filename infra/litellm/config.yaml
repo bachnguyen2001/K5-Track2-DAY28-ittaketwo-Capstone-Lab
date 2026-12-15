@@ -1,0 +1,35 @@
+# LiteLLM gateway (28108). Khóa và tên model lấy từ biến môi trường (.llm.env), KHÔNG ghi vào YAML.
+model_list:
+  - model_name: llm
+    litellm_params:
+      model: os.environ/LLM_MODEL          # vd openrouter/anthropic/claude-haiku-4.5, anthropic/claude-haiku-...
+      api_key: os.environ/LLM_API_KEY
+  - model_name: embed
+    litellm_params:
+      model: hosted_vllm/embed
+      api_base: http://vllm-embedding:8000/v1
+      api_key: "none"
+    model_info:
+      mode: embedding
+      input_cost_per_token: 0
+      output_cost_per_token: 0
+
+# 3 MCP server sau MỘT endpoint /mcp. JWT người dùng chuyển tiếp qua header x-mcp-<server>-authorization.
+mcp_servers:
+  data:
+    url: http://mcp-data:8000/mcp
+    transport: http
+  knowledge:
+    url: http://mcp-knowledge:8000/mcp
+    transport: http
+  actions:
+    url: http://mcp-actions:8000/mcp
+    transport: http
+
+litellm_settings:
+  callbacks: ["prometheus", "langfuse_otel"]
+  drop_params: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/LITELLM_DATABASE_URL

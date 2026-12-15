@@ -1,0 +1,30 @@
+# SLO (pseudocode/06-observability.md). KHÔNG dùng "thời gian từ lần publish cuối" làm alert độ tươi.
+groups:
+  - name: day28-slo
+    rules:
+      - record: day28:agent_availability:ratio_1h
+        expr: |
+          sum(increase(day28_agent_chats_total{outcome!="error"}[1h]))
+          / clamp_min(sum(increase(day28_agent_chats_total[1h])), 1)
+      - record: day28:agent_latency_p95:5m
+        expr: histogram_quantile(0.95, sum by (le) (rate(day28_agent_chat_seconds_bucket[5m])))
+
+      - alert: AgentAvailabilityLow
+        expr: day28:agent_availability:ratio_1h < 0.99 and sum(increase(day28_agent_chats_total[1h])) >= 10
+        for: 5m
+        labels: { severity: page }
+      - alert: AgentLatencyHigh
+        expr: day28:agent_latency_p95:5m > 20 and sum(increase(day28_agent_chats_total[5m])) >= 5
+        for: 5m
+        labels: { severity: ticket }
+      - alert: PipelineStalled           # nhịp tim của Airflow: bronze phải chạy "ok" đều đặn
+        expr: sum(increase(day28_pipeline_steps_total{step="bronze",outcome="ok"}[15m])) == 0
+        for: 1m
+        labels: { severity: page }
+      - alert: PipelineErrors
+        expr: sum(increase(day28_pipeline_steps_total{outcome=~"error|contract_failed"}[10m])) > 0
+        labels: { severity: ticket }
+      - alert: ScrapeDown
+        expr: up == 0
+        for: 1m
+        labels: { severity: page }
