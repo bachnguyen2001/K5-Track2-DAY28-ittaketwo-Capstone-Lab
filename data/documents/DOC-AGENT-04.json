@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-04",
+  "title": "Research agent (nội bộ)",
+  "category": "agent",
+  "min_role": "analyst",
+  "content": "Research agent là tác tử riêng giao tiếp qua giao thức A2A, chỉ được tìm và tổng hợp tài liệu chính sách, không được thực hiện hành động ghi."
+}

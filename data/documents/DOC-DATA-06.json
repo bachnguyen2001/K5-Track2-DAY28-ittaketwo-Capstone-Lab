@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-06",
+  "title": "Định nghĩa chỉ số khách hàng",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "account_facts gồm: hạn mức credit_vnd, số đơn xác nhận confirmed_orders, doanh thu xác nhận confirmed_total_vnd, số đơn đã thanh toán paid_orders, số yêu cầu hạn mức đang mở open_requests (trạng thái submitted)."
+}

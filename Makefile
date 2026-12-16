@@ -3,7 +3,7 @@
 SHELL := /bin/bash
 PROFILES ?= core data agents observability ui
 COMPOSE := docker compose $(foreach p,$(PROFILES),--profile $(p))
-PY ?= python
+PY ?= python3
 EMBED_MODEL ?= sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 
 .PHONY: help init-env models seed up litellm-keys test verify stop down status logs dev-backend dev-frontend unit
@@ -17,16 +17,14 @@ init-env: ## Sinh .env + .secrets/ (không ghi đè .env đã có)
 models: ## Tải mô hình embedding 384 chiều vào ./models/embed (một lần)
 	@test -d models/embed && echo "models/embed đã có" || ( \
 	  $(PY) -m pip install -q "huggingface_hub>=0.24" && \
-	  $(PY) -c "from huggingface_hub import snapshot_download; snapshot_download('$(EMBED_MODEL)', local_dir='models/embed')" )
+	  $(PY) -c "from huggingface_hub import snapshot_download; snapshot_download('$(EMBED_MODEL)', local_dir='models/embed', allow_patterns=['*.json','*.txt','*.model','*.safetensors','1_Pooling/*'])" )
 
 seed: ## Sinh dữ liệu xác định và nạp vào Postgres
 	$(PY) data/generator/generate.py --seed $${SEED:-28} --out data/seed/seed.sql
 	$(COMPOSE) exec -T postgres psql -U postgres -d capstone -v ON_ERROR_STOP=1 < data/seed/seed.sql
 
-up: init-env ## Khởi động idempotent theo thứ tự phụ thuộc, chờ sẵn sàng
-	$(COMPOSE) up -d --build
-	$(PY) scripts/wait_ready.py
-	# TODO(platform): seed lần đầu, litellm-keys, restart các service dùng virtual key
+up: ## Khởi động idempotent: compose up, chờ sẵn sàng, seed lần đầu, virtual key, chờ Gold công bố
+	PROFILES="$(PROFILES)" $(PY) scripts/up.py
 
 litellm-keys: ## Tạo virtual key có ngân sách cho từng service (ghi vào .env)
 	$(PY) scripts/litellm_keys.py
@@ -34,11 +32,11 @@ litellm-keys: ## Tạo virtual key có ngân sách cho từng service (ghi vào 
 test: ## Bộ chấp nhận 10 case (tests/acceptance)
 	$(PY) tests/acceptance/run_acceptance.py
 
-verify: ## Tự kiểm từng chặng CP1–CP7
-	$(PY) scripts/wait_ready.py --verify
+verify: ## Tự kiểm từng chặng CP1–CP7, ghi evidence/cpN-*.txt
+	$(PY) scripts/verify.py
 
 unit: ## Unit test khung (không cần Docker)
-	$(PY) -m pytest -q tests/unit
+	$(PY) -m pytest -q tests/unit && $(PY) -m pytest -q tests/unit_pipeline
 
 stop: ## Dừng container (giữ volume)
 	$(COMPOSE) stop

@@ -1,0 +1,5 @@
+# cp5-error — 2026-12-16T14:33:16+00:00
+# tạo bởi scripts/verify.py
+
+FAIL  cp5 lỗi khi chạy
+      ConnectionResetError(104, 'Connection reset by peer')

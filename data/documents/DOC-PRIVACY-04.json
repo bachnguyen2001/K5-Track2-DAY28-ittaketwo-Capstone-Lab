@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-04",
+  "title": "Xử lý yêu cầu xóa dữ liệu (nội bộ)",
+  "category": "privacy",
+  "min_role": "analyst",
+  "content": "Yêu cầu xóa dữ liệu khách hàng được thực hiện trên CRM; sau khi xóa, khách hàng biến mất khỏi Silver và Gold ở lần chạy pipeline kế tiếp."
+}

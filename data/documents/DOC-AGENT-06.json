@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-06",
+  "title": "Câu hỏi thường gặp về trợ lý",
+  "category": "agent",
+  "min_role": "viewer",
+  "content": "Để hỏi về một khách hàng, hãy nêu mã dạng C-xxxx. Để tạo yêu cầu, nêu rõ mã khách hàng, số tiền VND và lý do."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-05",
+  "title": "Chiết khấu theo sản lượng (nội bộ)",
+  "category": "order",
+  "min_role": "analyst",
+  "content": "Chiết khấu 2% cho đơn từ 100 triệu VND, 4% cho đơn từ 500 triệu VND. Chiết khấu trên 5% cần admin phê duyệt."
+}

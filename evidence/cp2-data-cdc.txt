@@ -1,0 +1,13 @@
+# cp2-data-cdc — 2026-12-16T14:44:29+00:00
+# tạo bởi scripts/verify.py
+
+PASS  quy mô dữ liệu >= 200/2000/300
+      ["200", "2000", "306"]
+PASS  bộ sinh xác định: 2 lần chạy cùng checksum
+      115b43d2c8124941ecf0f51a0b6a2e7c133ba207ff317534c32ef38d0a024422
+PASS  Debezium connector RUNNING
+      {"name": "vin-day28-pg", "connector": {"state": "RUNNING", "worker_id": "172.20.0.5:8083"}, "tasks": [{"id": 0, "state": "RUNNING", "worker_id": "172.20.0.5:8083"}], "type": "source"}
+PASS  ba topic vin.*
+      __consumer_offsets connect_configs connect_offsets connect_statuses vin.crm.accounts vin.erp.credit_requests vin.erp.orders
+PASS  UPDATE C-1078 -> sự kiện CDC xuất hiện
+      offset 215 -> 216 sau 4.2s

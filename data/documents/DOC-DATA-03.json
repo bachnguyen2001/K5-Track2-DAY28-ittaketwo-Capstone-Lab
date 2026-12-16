@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-03",
+  "title": "Hợp đồng dữ liệu và quarantine",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Hợp đồng dữ liệu gồm các kiểm tra: mã duy nhất, chuỗi không rỗng, miền giá trị trạng thái và phân khúc, số không âm, trần hạn mức theo phân khúc, khóa ngoại tồn tại. Vi phạm khiến Gold giữ nguyên phiên bản cũ và bản ghi được đưa vào quarantine."
+}

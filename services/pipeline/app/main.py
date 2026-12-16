@@ -6,6 +6,8 @@ Trạng thái chỉ nằm trong Delta trên MinIO (bucket `lake`). Xem pseudocod
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -16,7 +18,15 @@ from . import steps
 from .lineage import lineage_run
 from .metrics import STEPS
 
-app = FastAPI(title="Day28 pipeline", version="0.1.0")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    steps.init_gauges()  # gauge lấy lại từ manifest sau khi restart
+    yield
+
+
+app = FastAPI(title="Day28 pipeline", version="1.0.0", lifespan=lifespan)
 add_health_and_metrics(app)
 auth = static_token("PIPELINE_TOKEN")
 
@@ -26,7 +36,7 @@ class StepRequest(BaseModel):
 
 
 @app.post("/steps/{step}", dependencies=[Depends(auth)])
-def run_step(step: str, body: StepRequest):
+def run_step(step: str, body: StepRequest):  # sync -> chạy trong threadpool, không chặn /health
     fn = steps.STEPS.get(step)
     if fn is None:
         raise HTTPException(status_code=404, detail=f"bước lạ: {step}")

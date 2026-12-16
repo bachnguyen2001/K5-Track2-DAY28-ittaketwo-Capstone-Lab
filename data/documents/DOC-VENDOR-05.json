@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-05",
+  "title": "Danh mục nhà cung cấp chính",
+  "category": "vendor",
+  "min_role": "viewer",
+  "content": "Nhóm máy in và photocopy, nhóm nội thất văn phòng, nhóm văn phòng phẩm. Mỗi nhóm có tối thiểu hai nhà cung cấp dự phòng."
+}

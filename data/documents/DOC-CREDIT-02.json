@@ -1,7 +1,7 @@
 {
   "id": "DOC-CREDIT-02",
-  "title": "Trần hạn mức theo phân khúc",
+  "title": "Trần hạn mức theo phân khúc khách hàng",
   "category": "credit",
   "min_role": "viewer",
-  "content": "Trần hạn mức: SME 400 triệu VND, Mid 2 tỷ VND, Enterprise 10 tỷ VND. Mọi yêu cầu vượt trần bị từ chối."
+  "content": "Trần hạn mức tín dụng áp dụng cho mọi khách hàng: phân khúc SME tối đa 400.000.000 VND (400 triệu); phân khúc Mid tối đa 2.000.000.000 VND (2 tỷ); phân khúc Enterprise tối đa 10.000.000.000 VND (10 tỷ). Mọi yêu cầu khiến hạn mức vượt trần bị từ chối. Dữ liệu CRM có hạn mức vượt trần bị coi là lỗi dữ liệu và bị chặn ở bước kiểm tra hợp đồng dữ liệu."
 }

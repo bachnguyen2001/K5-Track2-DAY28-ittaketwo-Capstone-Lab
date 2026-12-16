@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-05",
+  "title": "Duyệt người trước khi ghi",
+  "category": "agent",
+  "min_role": "viewer",
+  "content": "Mọi hành động ghi (tạo yêu cầu nâng hạn mức) tạm dừng để chờ người duyệt. Từ chối thì không có gì được ghi vào ERP."
+}

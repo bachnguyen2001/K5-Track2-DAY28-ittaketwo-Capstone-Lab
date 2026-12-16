@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-03",
+  "title": "Đánh giá nhà cung cấp hằng năm (nội bộ)",
+  "category": "vendor",
+  "min_role": "analyst",
+  "content": "Nhà cung cấp được chấm điểm theo chất lượng, đúng hạn và giá. Dưới 60 điểm sẽ bị đưa vào danh sách theo dõi."
+}

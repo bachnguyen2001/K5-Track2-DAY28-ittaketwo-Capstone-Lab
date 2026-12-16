@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-02",
+  "title": "Điều khoản thanh toán cho nhà cung cấp",
+  "category": "vendor",
+  "min_role": "viewer",
+  "content": "Thanh toán cho nhà cung cấp trong 45 ngày kể từ khi nhận hóa đơn hợp lệ. Tạm ứng không quá 20% giá trị hợp đồng."
+}

@@ -1,0 +1,25 @@
+# cp3-lakehouse — 2026-12-16T14:50:22+00:00
+# tạo bởi scripts/verify.py
+
+PASS  pipeline /tables
+      [{"table": "bronze/cdc", "version": 16, "rows": 2572}, {"table": "quarantine/cdc", "version": null, "rows": 0}, {"table": "silver/accounts", "version": 19, "rows": 200}, {"table": "silver/orders", "version": 19, "rows": 2000}, {"table": "silver/credit_requests", "version": 19, "rows": 306}, {"table": "gold/account_facts", "version": 15, "rows": 200}, {"table": "gold/region_summary", "version": 15, "rows": 8}, {"table": "bronze/documents", "version": 0, "rows": 43}, {"table": "silver/documents", "version": 1, "rows": 43}]
+PASS  Gold đã công bố
+      {"gold_version": 15, "region_summary_version": 15, "published_at": "2026-12-16T14:43:12.823599+00:00", "published_unix": 1797432192.823599, "cdc_delay_seconds": 31.532, "airflow_run_id": "scheduled__2026-12-16T14:42:00+00:00", "rows": 200, "bronze_version": 16}
+PASS  sửa C-1200 credit_vnd -> gold_version tăng và /facts đổi
+      {"before": 15, "after": 16, "fact": {"account_id": "C-1200", "display_name": "Công ty CP Nội thất Thành Đạt 200", "region": "Hà Nội", "segment": "sme", "status": "active", "credit_vnd": 123000000, "confirmed_orders": 10, "confirmed_total_vnd": 2367000000, "paid_orders": 5, "total_orders": 10, "open_requests": 0, "gold_version": 16, "published_at": "2026-12-16T14:45:11.106219+00:00"}}
+PASS  vượt trần SME -> Gold giữ nguyên
+      {"gold_version": 16, "dag": "cdc_to_bronze success ; bronze_to_silver success ; contract_check failed ; silver_to_gold upstream_failed ; publish upstream_failed"}
+PASS  có bản ghi quarantine
+      20261216T142505073099Z.json
+20261216T144608992850Z.json
+20261216T144706977024Z.json
+PASS  sửa lại -> Gold công bố lại
+      {"gold_version": 17}
+PASS  thêm rồi xóa C-932492 -> biến mất khỏi Gold
+      {"after_insert": {"gold_version": 18, "facts_status": 200}, "after_delete": {"gold_version": 19, "facts_status": 404}}
+PASS  chạy lại bronze 2 lần -> không trùng dòng
+      {"rows": 2579, "run1": {"changed": false, "rows": 0, "quarantined": 0, "pending": false}, "run2": {"changed": false, "rows": 0, "quarantined": 0, "pending": false}}
+PASS  tìm 'Ai được phê duyệt hạn mức tín dụng?'
+      ["DOC-CREDIT-01", "DOC-CREDIT-02", "DOC-CREDIT-05"]
+PASS  lineage OpenLineage
+      [["bronze", "COMPLETE"], ["bronze", "START"], ["bronze", "COMPLETE"], ["bronze", "START"], ["bronze", "COMPLETE"]]

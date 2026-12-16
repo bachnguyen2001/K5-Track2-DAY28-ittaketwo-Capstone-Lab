@@ -1,7 +1,7 @@
 """Chờ các endpoint trên host sẵn sàng (thay cho `docker compose up --wait`, vốn treo vì service chạy một lần).
 
     python scripts/wait_ready.py            # chờ tối đa 10 phút
-    python scripts/wait_ready.py --verify   # TODO(platform): kiểm từng chặng CP1–CP7 và ghi evidence/
+    PROFILES="core agents" python scripts/wait_ready.py   # chỉ chờ service của các profile này
 """
 
 from __future__ import annotations
@@ -37,8 +37,19 @@ def ok(url: str) -> bool:
         return False
 
 
+PROFILE_OF = {
+    "agent-api": "agents", "airflow": "data", "minio": "core", "grafana": "observability",
+    "prometheus": "observability", "litellm": "core", "langfuse": "observability", "frontend": "ui",
+    "research-agent": "agents", "mcp-data": "agents", "mcp-knowledge": "agents", "mcp-actions": "agents",
+    "connect": "data", "pipeline": "data",
+}
+
+
 def main(timeout: float = 600) -> int:
-    pending = dict(CHECKS)
+    import os
+
+    profiles = set(os.environ.get("PROFILES", "core data agents observability ui").split())
+    pending = {k: v for k, v in CHECKS.items() if PROFILE_OF[k] in profiles}
     deadline = time.monotonic() + timeout
     while pending and time.monotonic() < deadline:
         for name, url in list(pending.items()):
@@ -49,8 +60,6 @@ def main(timeout: float = 600) -> int:
             time.sleep(3)
     for name in pending:
         print(f"  NOT READY  {name}  ({CHECKS[name]})")
-    if "--verify" in sys.argv:
-        print("TODO: checkpoint CP1–CP7 (guides/PHASES.md)")
     return 1 if pending else 0
 
 

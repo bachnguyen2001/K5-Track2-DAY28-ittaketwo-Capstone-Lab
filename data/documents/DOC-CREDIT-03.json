@@ -1,7 +1,7 @@
 {
   "id": "DOC-CREDIT-03",
-  "title": "Quy trình phê duyệt yêu cầu hạn mức (nội bộ)",
+  "title": "Quy trình phê duyệt yêu cầu nâng hạn mức (nội bộ)",
   "category": "credit",
   "min_role": "analyst",
-  "content": "MẪU — chỉ analyst trở lên được xem. Người tạo yêu cầu và người duyệt phải khác nhau. Mọi yêu cầu ghi vào ERP kèm idempotency_key."
+  "content": "Chỉ người có vai trò analyst hoặc admin được phê duyệt yêu cầu nâng hạn mức. Người duyệt phải khác người tạo yêu cầu. Yêu cầu từ 1.000.000.000 VND trở lên cần thêm chữ ký của admin trong vòng 2 ngày làm việc. Viewer chỉ được xem, không bao giờ được tạo hay duyệt yêu cầu. Mọi quyết định duyệt hoặc từ chối được ghi vết kèm thời điểm và người thực hiện."
 }

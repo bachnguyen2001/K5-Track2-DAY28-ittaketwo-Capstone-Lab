@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-06",
+  "title": "Ngưỡng rủi ro tín dụng (chỉ admin)",
+  "category": "credit",
+  "min_role": "admin",
+  "content": "Danh mục khách hàng có tổng hạn mức vượt 50 tỷ VND trên một vùng phải được rà soát hằng quý. Admin có thể đặt cờ theo dõi đặc biệt cho khách hàng có tỷ lệ doanh thu xác nhận trên hạn mức dưới 10%."
+}

@@ -19,7 +19,7 @@ Chia compose theo **profile**: `core` (postgres, kafka, minio, qdrant) -> `data`
 
 1. Cài Docker, cấp RAM/CPU như trên; `docker run hello-world`.
 2. Kéo trước các image trong [docs/SERVICES.md](../docs/SERVICES.md) (`docker pull ...`) để khỏi mất thời gian trên lớp.
-3. **Tự chuẩn bị API key mô hình** (OpenRouter/OpenAI/Anthropic...; giảng viên không cấp). Nạp tối thiểu ~5 USD cho cả nhóm, **đặt giới hạn chi tiêu/hạn mức hàng tháng** ở phía nhà cung cấp, đặt key vào `.llm.env` (`chmod 600`), kiểm tra file nằm trong `.gitignore` trước khi commit đầu tiên. Repo công khai: lộ key là bị người khác dùng hết tiền của bạn.
+3. **Tự chuẩn bị API key mô hình** (OpenRouter/OpenAI/Anthropic...; giảng viên không cấp). Nạp tối thiểu ~5 USD cho cả nhóm, **đặt giới hạn chi tiêu/hạn mức hàng tháng** ở phía nhà cung cấp, đặt key vào `LLM_API_KEY` trong `.env` (`chmod 600`), kiểm tra file nằm trong `.gitignore` trước khi commit đầu tiên. Repo công khai: lộ key là bị người khác dùng hết tiền của bạn.
    Chi phí tham khảo với mô hình hạng Haiku: ~0,02–0,06 USD mỗi lần chạy 10 case; cả quá trình làm bài thường dưới 3 USD. Ghi tổng chi phí vào báo cáo.
 4. Tạo repo công khai của nhóm từ repo này, mời thành viên, điền [TEAM.md](../TEAM.md).
 5. Kiểm tra gVisor: Linux có thể cài `runsc`; **macOS/Windows (Docker Desktop) không dùng được** -> dùng `runc` + cờ cứng hóa (xem TROUBLESHOOTING). Ghi quyết định vào báo cáo.

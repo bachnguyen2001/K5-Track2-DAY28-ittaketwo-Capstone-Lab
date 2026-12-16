@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-03",
+  "title": "Hủy và điều chỉnh đơn",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Đơn draft có thể hủy tự do. Đơn confirmed chỉ được hủy trong 24 giờ và phải ghi lý do. Đơn paid không được hủy, chỉ được lập chứng từ hoàn tiền."
+}

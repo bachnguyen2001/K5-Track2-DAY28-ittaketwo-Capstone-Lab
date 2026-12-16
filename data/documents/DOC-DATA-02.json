@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-02",
+  "title": "Lakehouse Bronze, Silver, Gold",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Thay đổi trên CRM/ERP được Debezium bắt qua CDC, đưa vào Bronze (sự kiện thô), Silver (bản mới nhất theo khóa) rồi Gold (account_facts, region_summary). Gold chỉ được công bố khi Silver đạt toàn bộ kiểm tra hợp đồng dữ liệu."
+}

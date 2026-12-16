@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-04",
+  "title": "Độ tươi dữ liệu",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Thay đổi nguồn thường xuất hiện trong Gold sau 1 đến 2 phút. Khi hệ thống không có thay đổi, gold_version giữ nguyên; đó không phải sự cố."
+}

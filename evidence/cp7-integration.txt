@@ -1,0 +1,33 @@
+# cp7-integration — 2026-12-16T14:51:07+00:00
+# tạo bởi scripts/verify.py
+
+PASS  23 container running/healthy
+      agent-api	running	healthy
+airflow	running	healthy
+airflow-scheduler	running	healthy
+clickhouse	running	healthy
+connect	running	healthy
+frontend	running	
+grafana	running	healthy
+kafka	running	healthy
+langfuse-web	running	healthy
+langfuse-worker	running	
+litellm	running	healthy
+mcp-actions	running	healthy
+mcp-data	running	healthy
+mcp-knowledge	running	healthy
+minio	running	healthy
+pipeline	running	healthy
+postgres	running	healthy
+prometheus	running	
+qdrant	running	healthy
+redis	running	healthy
+research-agent	running	healthy
+sandbox-runner	running	healthy
+vllm-embedding	running	healthy
+PASS  mọi service có mem_limit
+      []
+PASS  mọi cổng bind 127.0.0.1
+      []
+PASS  không có khóa/bí mật trong log
+      []

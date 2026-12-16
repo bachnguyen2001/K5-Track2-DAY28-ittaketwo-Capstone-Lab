@@ -86,7 +86,7 @@ def run(body: RunRequest) -> dict:
             exit_code = 137
         container.reload()
         stdout = container.logs(stdout=True, stderr=False).decode(errors="replace")[:4000]
-        stderr = container.logs(stdout=False, stderr=True).decode(errors="replace")[:2000]
+        stderr = container.logs(stdout=False, stderr=True).decode(errors="replace")[-2000:]  # giữ phần CUỐI: dòng lỗi ở cuối traceback
         oom = bool(container.attrs["State"].get("OOMKilled"))
         runtime = container.attrs["HostConfig"].get("Runtime") or "runc"
     finally:

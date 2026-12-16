@@ -1,0 +1,20 @@
+# cp4-gateway-mcp-a2a — 2026-12-16T14:50:28+00:00
+# tạo bởi scripts/verify.py
+
+PASS  tools/list trên 3 MCP server
+      ["describe_dataset", "read_crm", "read_erp", "query_gold", "get_lineage", "search_documents", "get_document", "create_credit_request"]
+PASS  tools/list qua LiteLLM /mcp (chuyển tiếp JWT)
+      ["data-describe_dataset", "data-read_crm", "data-read_erp", "data-query_gold", "data-get_lineage", "knowledge-search_documents", "knowledge-get_document", "actions-create_credit_request"]
+PASS  viewer read_erp bị từ chối ở backend
+      HTTP 403
+PASS  viewer read_erp bị từ chối ở MCP server (gọi trực tiếp)
+      Error executing tool read_erp: vai trò viewer không được dùng read_erp
+PASS  MCP từ chối token giả
+PASS  create_credit_request 2 lần cùng key -> 1 dòng
+      {"first": {"tool": "create_credit_request", "result": {"request_id": "R-601216550", "status": "submitted", "created": true, "idempotent_replay": false}}, "second": {"tool": "create_credit_request", "result": {"request_id": "R-601216550", "status": "submitted", "created": false, "idempotent_replay": true}}, "rows": "1"}
+PASS  agent card công khai
+      {"name": "research-agent", "skills": ["policy-research"]}
+PASS  gửi tác vụ A2A thiếu token -> 401
+      HTTP 401
+PASS  tác vụ A2A có token -> completed
+      {"state": "completed", "artifacts": ["answer", "sources"]}

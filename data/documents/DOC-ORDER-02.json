@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-02",
+  "title": "Giá trị đơn hàng tối thiểu",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Giá trị đơn hàng tối thiểu là 1.000.000 VND. Đơn từ 500.000.000 VND trở lên cần xác nhận lại hạn mức còn lại trước khi chuyển sang confirmed."
+}

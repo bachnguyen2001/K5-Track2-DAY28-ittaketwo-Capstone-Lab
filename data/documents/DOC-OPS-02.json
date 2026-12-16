@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-02",
+  "title": "Mục tiêu chất lượng dịch vụ của trợ lý",
+  "category": "ops",
+  "min_role": "viewer",
+  "content": "Trợ lý đặt mục tiêu 99% lượt hỏi thành công mỗi giờ và độ trễ p95 không quá 20 giây. Vi phạm kéo dài 5 phút sẽ phát cảnh báo."
+}

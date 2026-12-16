@@ -1,0 +1,17 @@
+# cp6-observability — 2026-12-16T14:58:26+00:00
+# tạo bởi scripts/verify.py
+
+PASS  Prometheus 10/10 target up
+      [["agent-api", "up"], ["litellm", "up"], ["mcp-actions", "up"], ["mcp-data", "up"], ["mcp-knowledge", "up"], ["pipeline", "up"], ["prometheus", "up"], ["qdrant", "up"], ["research-agent", "up"], ["sandbox-runner", "up"]]
+PASS  SLO rule đã nạp
+      ["day28:agent_availability:ratio_1h", "day28:agent_latency_p95:5m", "AgentAvailabilityLow", "AgentLatencyHigh", "PipelineStalled", "PipelineErrors", "ScrapeDown"]
+PASS  không báo PipelineStalled khi hệ khỏe/nhàn rỗi
+      []
+PASS  Grafana 15 panel, 15 có dữ liệu
+      []
+PASS  Langfuse có trace agent-chat (sessionId)
+      [["agent-chat", "analyst:c10-a8391f9a"], ["agent-chat", "analyst:c9-ff8fd119"], ["agent-chat", "analyst:c8n-a2cd94bf"], ["agent-chat", "analyst:c8-9f025ec1"], ["agent-chat", "viewer:c7-7457d422"]]
+PASS  trace có span tool
+      [["AGENT", "agent-chat"], ["CHAIN", "model"], ["CHAIN", "tools"], ["GENERATION", "LiteLLMChat"], ["GENERATION", "litellm_request"], ["SPAN", "agent-chat"], ["SPAN", "raw_gen_ai_request"], ["TOOL", "get_document"]]
+PASS  Langfuse có trace riêng của LiteLLM
+      ["agent-chat", "litellm-acompletion", "litellm-aembedding", "litellm-call_mcp_tool", "litellm-list_mcp_tools"]

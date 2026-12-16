@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-05",
+  "title": "Ghi vết truy cập",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Mỗi lượt hỏi được ghi trace gồm người dùng, hội thoại, công cụ đã gọi và thời gian xử lý, không ghi mật khẩu hay khóa."
+}

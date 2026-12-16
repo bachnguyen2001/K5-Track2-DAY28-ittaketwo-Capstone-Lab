@@ -1,0 +1,7 @@
+{
+  "id": "DOC-VENDOR-06",
+  "title": "Bảo mật thông tin với nhà cung cấp",
+  "category": "vendor",
+  "min_role": "viewer",
+  "content": "Nhà cung cấp chỉ nhận thông tin đơn hàng cần cho giao nhận, không nhận dữ liệu hạn mức hay doanh thu của khách hàng."
+}

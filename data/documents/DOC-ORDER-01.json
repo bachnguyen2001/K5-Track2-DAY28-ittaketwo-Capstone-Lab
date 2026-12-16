@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-01",
+  "title": "Vòng đời đơn hàng",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Đơn hàng đi qua ba trạng thái: draft (nháp), confirmed (đã xác nhận) và paid (đã thanh toán). Trong báo cáo, \"đơn xác nhận\" gồm cả đơn confirmed và paid; doanh thu xác nhận là tổng giá trị amount_vnd của các đơn đó. Đơn draft không tính doanh thu."
+}

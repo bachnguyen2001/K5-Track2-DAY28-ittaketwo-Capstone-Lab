@@ -1,0 +1,7 @@
+{
+  "id": "DOC-ORDER-04",
+  "title": "Thời hạn thanh toán",
+  "category": "order",
+  "min_role": "viewer",
+  "content": "Thời hạn thanh toán tiêu chuẩn là 30 ngày kể từ khi đơn được xác nhận; khách hàng Enterprise được 45 ngày. Quá hạn 60 ngày dẫn tới xem xét hạ hạn mức (DOC-CREDIT-05)."
+}

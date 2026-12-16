@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-01",
+  "title": "Nguồn dữ liệu của trợ lý",
+  "category": "data",
+  "min_role": "viewer",
+  "content": "Trợ lý chỉ trả lời bằng dữ liệu đọc qua công cụ: CRM (khách hàng, hạn mức), ERP (đơn hàng, yêu cầu hạn mức) và lớp Gold của lakehouse (số liệu tổng hợp). Số liệu Gold luôn kèm gold_version để biết dữ liệu được công bố từ phiên bản nào."
+}

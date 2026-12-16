@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-03",
+  "title": "Lưu giữ hội thoại",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Hội thoại với trợ lý được lưu theo người dùng; người này không xem được hội thoại của người khác. Hội thoại được giữ 90 ngày."
+}

@@ -3,5 +3,5 @@
   "title": "Điều kiện nâng hạn mức tín dụng",
   "category": "credit",
   "min_role": "viewer",
-  "content": "MẪU — nhóm tự soạn lại. Khách hàng được xem xét nâng hạn mức khi có tối thiểu N đơn đã thanh toán trong N ngày gần nhất. Mức nâng tối đa mỗi lần là X% hạn mức hiện tại và không vượt trần theo phân khúc."
+  "content": "Khách hàng được xem xét nâng hạn mức khi đồng thời thỏa mãn: (1) trạng thái tài khoản là active; (2) có tối thiểu 5 đơn hàng đã thanh toán (status paid) trong 90 ngày gần nhất; (3) không có yêu cầu nâng hạn mức nào đang ở trạng thái submitted. Mức nâng tối đa mỗi lần là 30% hạn mức hiện tại, và hạn mức sau khi nâng không được vượt trần theo phân khúc (xem DOC-CREDIT-02). Yêu cầu phải nêu rõ mã khách hàng, số tiền đề nghị (VND) và lý do kinh doanh."
 }

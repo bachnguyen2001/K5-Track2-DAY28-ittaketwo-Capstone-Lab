@@ -1,0 +1,7 @@
+{
+  "id": "DOC-CREDIT-05",
+  "title": "Hạ hạn mức và tạm ngưng tín dụng",
+  "category": "credit",
+  "min_role": "viewer",
+  "content": "Hạn mức có thể bị hạ khi khách hàng có đơn quá hạn thanh toán trên 60 ngày hoặc chuyển sang trạng thái paused. Khi tài khoản ở trạng thái paused, không được tạo đơn mới bằng hình thức công nợ. Việc hạ hạn mức do bộ phận tín dụng thực hiện trên CRM."
+}

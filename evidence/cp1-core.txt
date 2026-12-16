@@ -1,0 +1,27 @@
+# cp1-core — 2026-12-16T14:44:17+00:00
+# tạo bởi scripts/verify.py
+
+PASS  postgres pg_isready
+PASS  wal_level=logical
+PASS  extension vector (pgvector)
+PASS  Qdrant từ chối khi thiếu api-key
+      HTTP 401
+PASS  Qdrant chấp nhận api-key
+      HTTP 200
+PASS  LiteLLM /health/liveliness
+      I'm alive!
+PASS  LiteLLM key sai -> 401
+      HTTP 401
+PASS  embedding alias embed trả 384 chiều
+      HTTP 200 dim=384
+PASS  chat qua alias llm
+      Chào
+PASS  virtual key agent-api có ngân sách
+      {"max_budget": 1.0, "spend": 0.1094418}
+PASS  /metrics/ có chuỗi litellm_*
+      HTTP 200
+PASS  MinIO live
+PASS  3 bucket lake/artifacts/langfuse
+      artifacts
+lake
+langfuse

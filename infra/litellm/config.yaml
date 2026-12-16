@@ -1,4 +1,4 @@
-# LiteLLM gateway (28108). Khóa và tên model lấy từ biến môi trường (.llm.env), KHÔNG ghi vào YAML.
+# LiteLLM gateway (28108). Khóa và tên model lấy từ biến môi trường (LLM_MODEL, LLM_API_KEY trong .env), KHÔNG ghi vào YAML.
 model_list:
   - model_name: llm
     litellm_params:
@@ -29,6 +29,7 @@ mcp_servers:
 litellm_settings:
   callbacks: ["prometheus", "langfuse_otel"]
   drop_params: true
+  require_auth_for_metrics_endpoint: false   # Prometheus scrape /metrics/ trong mạng obs-net; cổng host chỉ bind 127.0.0.1
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY

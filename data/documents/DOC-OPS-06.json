@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-06",
+  "title": "Quy trình khôi phục hệ thống (chỉ admin)",
+  "category": "ops",
+  "min_role": "admin",
+  "content": "Sao lưu Postgres mỗi đêm, giữ 14 bản. Khôi phục lakehouse bằng cách chạy lại pipeline từ Bronze; Bronze là nguồn sự thật cho offset."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "DOC-DATA-05",
+  "title": "Truy vết dữ liệu (lineage)",
+  "category": "data",
+  "min_role": "analyst",
+  "content": "Mỗi bước pipeline ghi sự kiện OpenLineage START, COMPLETE hoặc FAIL kèm số dòng đầu ra. Analyst dùng lineage để giải thích số liệu lấy từ lần chạy nào."
+}

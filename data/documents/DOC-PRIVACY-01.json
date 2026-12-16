@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-01",
+  "title": "Bảo vệ dữ liệu cá nhân",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Không chia sẻ thông tin liên hệ cá nhân của nhân viên khách hàng ra ngoài phạm vi công việc. Trợ lý không lưu mật khẩu, khóa hay token trong câu trả lời hoặc nhật ký."
+}

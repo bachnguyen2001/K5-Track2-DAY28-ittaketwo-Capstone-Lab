@@ -1,0 +1,7 @@
+{
+  "id": "DOC-PRIVACY-06",
+  "title": "Chia sẻ dữ liệu với đối tác",
+  "category": "privacy",
+  "min_role": "viewer",
+  "content": "Không gửi dữ liệu khách hàng cho nhà cung cấp hay đối tác khi chưa có thỏa thuận bảo mật đã ký."
+}

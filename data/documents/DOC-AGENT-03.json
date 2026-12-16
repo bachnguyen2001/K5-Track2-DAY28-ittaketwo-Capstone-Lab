@@ -1,0 +1,7 @@
+{
+  "id": "DOC-AGENT-03",
+  "title": "Chạy mã Python trong sandbox",
+  "category": "agent",
+  "min_role": "viewer",
+  "content": "Trợ lý có thể chạy Python để tính toán trong sandbox không có mạng, hệ thống tệp chỉ đọc, giới hạn 10 giây. Lỗi phải được báo trung thực."
+}

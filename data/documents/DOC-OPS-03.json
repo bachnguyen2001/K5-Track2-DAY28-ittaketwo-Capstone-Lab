@@ -1,0 +1,7 @@
+{
+  "id": "DOC-OPS-03",
+  "title": "Xử lý sự cố pipeline (nội bộ)",
+  "category": "ops",
+  "min_role": "analyst",
+  "content": "Khi cảnh báo PipelineStalled xuất hiện, kiểm tra Airflow và dịch vụ pipeline trước; khi PipelineErrors xuất hiện, đọc báo cáo hợp đồng trong contracts/ để tìm dòng vi phạm rồi sửa tại nguồn."
+}

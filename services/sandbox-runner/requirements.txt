@@ -1,5 +1,7 @@
-fastapi>=0.115,<1
-uvicorn[standard]>=0.34,<1
-pyjwt>=2.10,<3
-prometheus-client>=0.21,<1
-docker>=7.1,<8
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+pydantic==2.14.4
+pyjwt==2.15.1
+prometheus-client==0.26.0
+httpx==0.29.0
+docker==7.2.0

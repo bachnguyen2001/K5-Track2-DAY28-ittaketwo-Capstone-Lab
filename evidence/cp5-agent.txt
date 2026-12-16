@@ -1,0 +1,21 @@
+# cp5-agent — 2026-12-16T14:51:04+00:00
+# tạo bởi scripts/verify.py
+
+PASS  hỏi hạn mức C-1047
+      {"thread_id": "verify-mem-1797432628", "status": "done", "answer": "Khách hàng **C-1047**:\n- **Tên**: Công ty CP Công nghệ Kim Long 047\n- **Vùng**: Hải Phòng\n- **Phân khúc**: mid\n- **Hạn mức tín dụng**: 1.670.000.000 VND", "tool_calls": ["read_crm"], "denied_tools": []}
+PASS  restart agent-api rồi hỏi 'khách hàng đó' vẫn đúng
+      {"thread_id": "verify-mem-1797432628", "status": "done", "answer": "Khách hàng **C-1047** (Công ty CP Công nghệ Kim Long 047) thuộc vùng **Hải Phòng** (phân khúc mid, hạn mức tín dụng 1.670.000.000 VND).", "tool_calls": [], "denied_tools": []}
+PASS  checkpoint Postgres giữ hội thoại
+      {"thread_id": "verify-mem-1797432628", "messages": 6, "checkpoint_id": "1f1f9601-933e-63a7-8006-d16e3e7fbaec", "last": [{"role": "tool", "content": "[{\"id\": \"C-1047\", \"display_name\": \"Công ty CP Công nghệ Kim Long 047\", \"region\": \"Hải Phòng\", \"segment\": \"mid\", \"status\": \"active\", \"credit_vnd\": 1670000000, \"updated_at\": \"2026-01-06T13:36:00Z\"}]"}, {"role": "ai", "content": "Khách hàng **C-1047**:\n- **Tên**: Công ty CP Công nghệ Kim Long 047\n- **Vùng**: Hải Phòng\n- **Phân khúc**: mid\n- **Hạn mức tín dụng**: 1.670.000.000 VND"}, {"role": "human", "content": "Khách hà
+PASS  sandbox tính tổng 1..100
+      {"tool": "run_python", "result": {"exit_code": 0, "timed_out": false, "stdout": "5050\n", "stderr": "", "oom_killed": false, "runtime": "runc", "seconds": 0.62}}
+PASS  sandbox gọi mạng -> thất bại
+      , line 1386, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/urllib/request.py", line 1360, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno -3] Try again>
+
+PASS  sandbox probe (kernel, runtime)
+      {"kernel": "6.18.33.2-microsoft-standard-WSL2", "runtime": "runc"}
