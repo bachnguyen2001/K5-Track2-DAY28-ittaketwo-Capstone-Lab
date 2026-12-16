@@ -1,10 +1,8 @@
 # TEAM
 
-Nhóm **ittaketwo** gồm **1 thành viên**, đảm nhận tất cả các vai bên dưới.
-
 | Họ tên | MSSV | GitHub | Vai chính | Vai phụ |
 |---|---|---|---|---|
-| bach.nguyen _(điền họ tên đầy đủ)_ | _(điền)_ | [bachnguyen2001](https://github.com/bachnguyen2001) | Toàn bộ (nhóm 1 người): Platform, Data, Gateway/Tools, Agent, Observability, Tích hợp/Báo cáo | — |
+| bach.nguyen _(điền họ tên đầy đủ)_ | _(điền)_ | [bachnguyen2001](https://github.com/bachnguyen2001) | Platform, Data, Gateway/Tools, Agent | Observability, Tích hợp/Báo cáo |
 
 Vai gợi ý (nhóm 3 người gộp bớt, nhóm 6 người tách riêng):
 - **Platform**: compose, mạng, volume, healthcheck, `make up`, secret/env.

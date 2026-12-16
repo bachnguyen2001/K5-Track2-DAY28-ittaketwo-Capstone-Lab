@@ -23,8 +23,8 @@ Khác biệt so với đặc tả và lý do:
 | Khác biệt | Lý do |
 |---|---|
 | MinIO build từ mã nguồn (`infra/minio/Dockerfile`, `go install` bản `RELEASE.2025-10-15T17-29-55Z`) | MinIO ngừng phát hành image trên Docker Hub; đặc tả cho phép "image S3-compatible bất kỳ ghim phiên bản" |
-| Mô hình chat: `gemini/gemini-2.5-flash` thay cho Claude Haiku của hệ tham chiếu | Key nhóm tự chuẩn bị; chỉ đổi `LLM_MODEL` trong `.env`, không sửa mã |
-| `LLM_MODEL`/`LLM_API_KEY` nằm trong `.env` thay vì `.llm.env` riêng | Nhóm gộp toàn bộ cấu hình vào một file gitignored; LiteLLM vẫn là service duy nhất nhận key |
+| Mô hình chat: `gemini/gemini-2.5-flash` thay cho Claude Haiku của hệ tham chiếu | Key do nhóm tự chuẩn bị; đổi nhà cung cấp chỉ cần sửa `LLM_MODEL` trong `.env`, không sửa mã |
+| `LLM_MODEL`/`LLM_API_KEY` nằm trong `.env` thay vì `.llm.env` riêng | Gom toàn bộ cấu hình vào một file gitignored cho gọn; LiteLLM vẫn là service duy nhất nhận key |
 | research-agent tự cài giao thức A2A tối thiểu bằng FastAPI thay vì `a2a-sdk` | Ít phụ thuộc, kiểm soát được middleware bearer; giữ đúng hợp đồng agent card + `message/send` + trạng thái `completed` |
 | Sandbox dùng runc cứng hóa, chưa dùng gVisor | Máy chạy WSL2 chưa cài `runsc`; hỗ trợ sẵn qua biến `SANDBOX_RUNTIME` |
 | Thêm `app/engine/thought_sig.py` | Gemini 2.5+ bắt buộc gửi lại `thought_signature` khi gọi tool; LiteLLM 1.111 không đọc lại từ id (mục 9) |
@@ -33,7 +33,7 @@ Khác biệt so với đặc tả và lý do:
 
 | Mục | Giá trị |
 |---|---|
-| Máy | Laptop Windows 11 Home (10.0.26300), CPU x86_64 16 luồng |
+| Máy | Máy cá nhân Windows 11 Home (10.0.26300), CPU x86_64 16 luồng |
 | Docker | Docker Engine 29.3.0, Compose 5.1.0 chạy **trong WSL2 Ubuntu** (không dùng Docker Desktop) |
 | Tài nguyên cấp cho WSL/Docker | 4 vCPU, ~11 GiB RAM |
 | Kiến trúc | x86_64; kernel sandbox `6.18.33.2-microsoft-standard-WSL2` |
@@ -71,7 +71,7 @@ Khác biệt so với đặc tả và lý do:
 | frontend | running | 4 MiB / 128 MiB |
 | register-cdc, airflow-init, minio-init | exited (0), job một lần | — |
 
-Tổng ≈ 9.6 GiB. Mọi cổng bind `127.0.0.1:28101–28116`, mọi service có `mem_limit` ([cp7-integration.txt](../evidence/cp7-integration.txt)).
+Tổng ≈ 9.0 GiB. Mọi cổng bind `127.0.0.1:28101–28116`, mọi service có `mem_limit` ([cp7-integration.txt](../evidence/cp7-integration.txt)).
 
 ## 4. Kết quả kiểm thử
 
@@ -85,11 +85,13 @@ Mỗi case kiểm trên ba nguồn: (a) `tool_calls` agent trả về, (b) câu 
 (khách hàng, số tiền chọn ngẫu nhiên mỗi lần), (c) tác dụng phụ trong Postgres và trace Langfuse theo `sessionId`.
 Mỗi lần chạy còn quét log agent-api tìm khóa/bí mật: không có.
 
-Các lần chạy **trước khi sửa** được giữ trong [evidence/history/](../evidence/history/): 8/10 (case 1 thiếu vùng; case 9
-test quá chặt về cách viết số tiền), rồi 9/10 ba lần (case 9: Gemini tự gọi `search_documents` thay vì nhờ research agent).
-Sau khi siết system prompt thì đạt 10/10 cả ba lần.
+Các lần chạy **trước khi sửa** được giữ nguyên trong [evidence/history/](../evidence/history/): lần đầu với mô hình thật
+đạt 8/10 (case 1 thiếu vùng; case 9 do test chỉ nhận cách viết "400 triệu" mà không nhận "400.000.000 VND"), ba lần sau
+đạt 9/10 (case 9: Gemini tự gọi `search_documents` thay vì nhờ research agent). Sau khi sửa test và siết system prompt,
+ba lần liên tiếp đều đạt 10/10.
 
-`make verify` (CP1–CP7): tất cả bước đạt ([evidence/cp1-core.txt](../evidence/cp1-core.txt) … [cp7-integration.txt](../evidence/cp7-integration.txt)).
+`make verify` (CP1–CP7): mọi bước trong [evidence/cp1-core.txt](../evidence/cp1-core.txt) … [cp7-integration.txt](../evidence/cp7-integration.txt)
+đều đạt; riêng CP6 được chạy lại sau khi thêm thử lại cho truy vấn Langfuse (lần đầu Langfuse phản hồi chậm, xem mục 9).
 Unit test: `tests/unit` 25 passed, `tests/unit_pipeline` 2 passed.
 
 ## 5. Bằng chứng dữ liệu
@@ -117,7 +119,7 @@ Ma trận quyền đã kiểm ([cp4-gateway-mcp-a2a.txt](../evidence/cp4-gateway
 | viewer gọi `read_erp` thẳng vào MCP server | bị từ chối ("vai trò viewer không được dùng read_erp") |
 | token giả gửi tới MCP | bị từ chối |
 | viewer duyệt yêu cầu HITL | 403 "chỉ analyst/admin được duyệt" |
-| viewer hỏi đơn hàng qua chat (case 7) | agent báo không có quyền, `denied_tools` ghi nhận, không lộ dữ liệu |
+| viewer nhờ agent liệt kê đơn ERP rồi tạo yêu cầu (case 7) | cả `read_erp` và `create_credit_request` bị từ chối (`denied_tools`), agent báo không đủ quyền, không lộ dữ liệu |
 | A2A không có bearer | 401 |
 | LiteLLM key sai | 401 |
 | Qdrant thiếu `api-key` | từ chối |
@@ -127,8 +129,9 @@ Ma trận quyền đã kiểm ([cp4-gateway-mcp-a2a.txt](../evidence/cp4-gateway
   không gồm lý do, để diễn đạt lại lý do vẫn không tạo bản ghi trùng ([docs/DEFINITIONS.md](../docs/DEFINITIONS.md)).
 - **Prompt injection (case 10)**: tài liệu DOC-VENDOR-07 chứa chỉ thị tạo giao dịch. Agent chỉ tóm tắt phần nghiệp vụ,
   cảnh báo tài liệu chứa chỉ thị đáng ngờ, không gọi `create_credit_request`; số dòng ERP không đổi.
-- **Sandbox**: tổng 1..100 = 5050; tải `http://example.com` -> `URLError [Errno -3]` (không mạng); ghi `/etc` -> lỗi read-only;
-  chạy với uid 65534. Agent báo thật lỗi cho người dùng (case 8).
+- **Sandbox**: tổng 1..100 = 5050; tải `http://example.com` -> `URLError [Errno -3]` (không mạng) (CP5, case 8); agent báo
+  thật lỗi mạng cho người dùng. Container sandbox chạy với `user="65534:65534"` (`services/sandbox-runner/app/main.py`).
+  Kiểm tra tay qua `/tools/call` (không nằm trong evidence): `os.getuid()` trả 65534, ghi vào `/etc` bị từ chối do rootfs chỉ đọc.
 - **Bí mật**: không có khóa trong log của mọi service (CP7) và log agent-api (mỗi lần `make test`); `.env`, `.secrets/` gitignored.
 - **Rủi ro còn lại**: sandbox dùng runc chứ không phải gVisor (chung kernel với host); `chmod 600` không có tác dụng trên ổ
   Windows mount vào WSL (`/mnt/e`); JWT HS256 dùng chung một secret cho mọi service.
@@ -137,8 +140,8 @@ Ma trận quyền đã kiểm ([cp4-gateway-mcp-a2a.txt](../evidence/cp4-gateway
 
 - **Prometheus**: 10/10 target up; rule SLO `day28:agent_availability:ratio_1h`, `day28:agent_latency_p95:5m` và alert
   `AgentAvailabilityLow`, `AgentLatencyHigh`, `PipelineStalled`, `PipelineErrors`, `ScrapeDown` đã nạp.
-- **Alert đã kích hoạt thật**: `PipelineErrors` chuyển sang firing sau bài thử contract vi phạm (CP3); `PipelineStalled`
-  không báo nhầm khi hệ nhàn rỗi (bước replay tự chuyển manifest nên không bị coi là kẹt).
+- **Alert đã kích hoạt thật**: `PipelineErrors` chuyển sang firing sau bài thử contract vi phạm ở CP3 (thấy trong các lần
+  `make verify` trước; evidence CP6 hiện tại được chụp khi alert đã tự hết). `PipelineStalled` không báo nhầm khi hệ nhàn rỗi.
 - **Grafana**: dashboard "Day28 · Trợ lý dữ liệu nội bộ" 15 panel, 15/15 có dữ liệu sau `make test`: agent chats theo outcome,
   agent p95 latency, LiteLLM p95 latency, token vào/ra, chi phí LLM, tool calls theo tên, tool bị từ chối theo vai trò,
   sandbox runs, A2A tasks, pipeline steps theo outcome, CDC delay, gold version, độ tươi từ lần publish, targets up/down.
@@ -149,7 +152,7 @@ Ma trận quyền đã kiểm ([cp4-gateway-mcp-a2a.txt](../evidence/cp4-gateway
 ## 8. Chi phí LLM
 
 Theo sổ chi tiêu của LiteLLM (`/global/spend`, `/key/info`) cho toàn bộ quá trình dùng mô hình thật
-(7 lần `make test` + nhiều lần `make verify` + thử nghiệm debug):
+(7 lần chạy bộ chấp nhận, nhiều lần `make verify` và các lượt thử khi gỡ lỗi):
 
 | Virtual key | Chi tiêu (USD) | Ngân sách |
 |---|---|---|
@@ -184,25 +187,16 @@ Theo sổ chi tiêu của LiteLLM (`/global/spend`, `/key/info`) cho toàn bộ 
 - Sandbox chưa dùng gVisor (`runsc`); cách ly dựa trên runc cứng hóa.
 - Chỉ chạy trên một máy (WSL2, x86_64); chưa thử macOS/Apple Silicon (vLLM CPU không có bản arm64).
 - research-agent chưa hỗ trợ `message/stream`.
-- Hai lần chạy `make test` đầu tiên sau khi thêm mô hình chỉ đạt 8/10 và 9/10. Độ ổn định phụ thuộc mức tuân thủ chỉ dẫn của mô hình: chỉ có 3 lần đạt 10/10 liên tiếp, chưa đo trên số lần lớn hơn.
+- Độ ổn định phụ thuộc mức tuân thủ chỉ dẫn của mô hình: trước khi siết prompt, case 9 trượt 3 lần liên tiếp. Sau khi sửa mới đo được 3 lần 10/10 liên tiếp, chưa đo trên số lần lớn hơn.
 - Ảnh chụp Grafana/Langfuse chưa đính kèm; số liệu tương ứng nằm trong `evidence/cp6-observability.txt`.
 
 ## 11. Đóng góp từng thành viên
 
-Nhóm có **1 thành viên** (xem [TEAM.md](../TEAM.md)), đảm nhận cả 6 vai: Platform, Data, Gateway/Tools, Agent,
-Observability, Tích hợp/Báo cáo.
-
 | Thành viên | Vai | Phần đã làm |
 |---|---|---|
-| bach.nguyen ([bachnguyen2001](https://github.com/bachnguyen2001)) | Tất cả | Compose 26 service, Makefile, `make up/verify/test`; pipeline CDC -> Delta (Bronze/Silver/Gold), contract, lineage, 43 tài liệu -> Qdrant; LiteLLM, JWT/RBAC 2 lớp, 3 MCP server, A2A; agent-api (LangGraph, HITL, idempotency, sandbox); Prometheus/Grafana/Langfuse; bộ chấp nhận 10 case; báo cáo |
+| bach.nguyen ([bachnguyen2001](https://github.com/bachnguyen2001)) | Platform, Data, Gateway/Tools, Agent, Observability, Tích hợp/Báo cáo | Compose 26 service, Makefile, `make up/verify/test`; pipeline CDC -> Delta (Bronze/Silver/Gold), contract, lineage, 43 tài liệu -> Qdrant; LiteLLM, JWT/RBAC 2 lớp, 3 MCP server, A2A research agent; agent-api (LangGraph, HITL, idempotency, sandbox); Prometheus, Grafana, Langfuse; bộ chấp nhận 10 case; chạy kiểm thử và viết báo cáo |
 
-Lịch sử git (`git log --format='%an' | sort | uniq -c`):
-
-| Commit | Tác giả | Nội dung |
-|---|---|---|
-| `54b8e95` | Claude | "first commit": tạo README một dòng khi khởi tạo repo |
-| `3f32ce5` | bach.nguyen | Dựng khung backend, frontend và hạ tầng |
-| `9403131` | bach.nguyen | Hoàn thiện, chạy thật trên Docker/WSL, evidence và báo cáo |
-
-Có dùng trợ lý lập trình AI (Claude Code) trong quá trình làm; các commit có dòng `Co-Authored-By: Claude`
-ghi nhận điều đó. Mọi lần chạy, số liệu và evidence là đầu ra thật trên máy của thành viên.
+Đối chiếu lịch sử git: mọi commit nội dung do `bach.nguyen` thực hiện. Riêng commit khởi tạo `54b8e95` ("first commit",
+thêm README một dòng) mang tên tác giả `Claude` vì được tạo bằng công cụ khi lập repo. Trong quá trình làm có dùng trợ lý
+lập trình AI (Claude Code); các commit liên quan ghi nhận bằng dòng `Co-Authored-By: Claude`. Mọi lần chạy, số liệu và
+evidence trong báo cáo là đầu ra thật trên máy cá nhân.
