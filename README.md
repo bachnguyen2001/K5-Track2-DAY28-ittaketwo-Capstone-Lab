@@ -94,4 +94,4 @@ Profile compose: `core`, `data`, `agents`, `observability`, `ui` — bật một
 
 ## Quy tắc
 
-Không commit `.env`, `.secrets/` (đã gitignore). Mỗi vai một nhánh, PR review chéo. Điền [TEAM.md](TEAM.md).
+Không commit `.env`, `.secrets/` (đã gitignore). Nhóm 1 thành viên đảm nhận mọi vai, xem [TEAM.md](TEAM.md).

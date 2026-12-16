@@ -189,8 +189,20 @@ Theo sổ chi tiêu của LiteLLM (`/global/spend`, `/key/info`) cho toàn bộ 
 
 ## 11. Đóng góp từng thành viên
 
-_(Nhóm điền theo [TEAM.md](../TEAM.md); phải khớp `git log --format='%an' | sort | uniq -c`.)_
+Nhóm có **1 thành viên** (xem [TEAM.md](../TEAM.md)), đảm nhận cả 6 vai: Platform, Data, Gateway/Tools, Agent,
+Observability, Tích hợp/Báo cáo.
 
 | Thành viên | Vai | Phần đã làm |
 |---|---|---|
-| | | |
+| bach.nguyen ([bachnguyen2001](https://github.com/bachnguyen2001)) | Tất cả | Compose 26 service, Makefile, `make up/verify/test`; pipeline CDC -> Delta (Bronze/Silver/Gold), contract, lineage, 43 tài liệu -> Qdrant; LiteLLM, JWT/RBAC 2 lớp, 3 MCP server, A2A; agent-api (LangGraph, HITL, idempotency, sandbox); Prometheus/Grafana/Langfuse; bộ chấp nhận 10 case; báo cáo |
+
+Lịch sử git (`git log --format='%an' | sort | uniq -c`):
+
+| Commit | Tác giả | Nội dung |
+|---|---|---|
+| `54b8e95` | Claude | "first commit": tạo README một dòng khi khởi tạo repo |
+| `3f32ce5` | bach.nguyen | Dựng khung backend, frontend và hạ tầng |
+| `9403131` | bach.nguyen | Hoàn thiện, chạy thật trên Docker/WSL, evidence và báo cáo |
+
+Có dùng trợ lý lập trình AI (Claude Code) trong quá trình làm; các commit có dòng `Co-Authored-By: Claude`
+ghi nhận điều đó. Mọi lần chạy, số liệu và evidence là đầu ra thật trên máy của thành viên.
