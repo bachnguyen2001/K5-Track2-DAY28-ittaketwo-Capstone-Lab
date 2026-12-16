@@ -149,6 +149,19 @@ Ma trận quyền đã kiểm ([cp4-gateway-mcp-a2a.txt](../evidence/cp4-gateway
   `TOOL read_crm`, `get_document`…; LiteLLM gửi trace riêng (`litellm-acompletion`, `litellm-aembedding`, `litellm-call_mcp_tool`).
   Span tự động của FastAPI (`GET /health`, `/metrics`) bị chặn để không làm nhiễu.
 
+Ảnh chụp lúc 2026-12-16 17:10Z, khoảng 2 giờ sau 3 lần `make test` cuối. Trục thời gian theo giờ máy (UTC+7), nên các đỉnh
+quanh 21:50–22:00 là 3 lần chạy 14:52–14:58Z. Panel "Độ tươi" màu đỏ vì từ lần verify cuối không có thay đổi nguồn nào để
+publish thêm; giá trị này về gần 0 mỗi lần pipeline publish Gold.
+
+![Dashboard Grafana Day28](screenshots/grafana-dashboard.png)
+
+![Danh sách trace trong Langfuse](screenshots/langfuse-traces.png)
+
+Trace `agent-chat` của case 9 (analyst nhờ research agent qua A2A): span `model` → `tools/ask_research_agent` → `model`,
+latency 4.26 s, chi phí $0.0018, câu trả lời trích `[DOC-CREDIT-02]`.
+
+![Trace A2A trong Langfuse](screenshots/langfuse-trace-a2a.png)
+
 ## 8. Chi phí LLM
 
 Theo sổ chi tiêu của LiteLLM (`/global/spend`, `/key/info`) cho toàn bộ quá trình dùng mô hình thật
@@ -188,7 +201,6 @@ Theo sổ chi tiêu của LiteLLM (`/global/spend`, `/key/info`) cho toàn bộ 
 - Chỉ chạy trên một máy (WSL2, x86_64); chưa thử macOS/Apple Silicon (vLLM CPU không có bản arm64).
 - research-agent chưa hỗ trợ `message/stream`.
 - Độ ổn định phụ thuộc mức tuân thủ chỉ dẫn của mô hình: trước khi siết prompt, case 9 trượt 3 lần liên tiếp. Sau khi sửa mới đo được 3 lần 10/10 liên tiếp, chưa đo trên số lần lớn hơn.
-- Ảnh chụp Grafana/Langfuse chưa đính kèm; số liệu tương ứng nằm trong `evidence/cp6-observability.txt`.
 
 ## 11. Đóng góp từng thành viên
 
